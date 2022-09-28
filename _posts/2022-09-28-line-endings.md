@@ -8,7 +8,7 @@ Line endings are tricky. There are a lot of articles/questions/answers that exis
 
 ## Motivation
 I would often see eslint errors on each line of my code, which made no sense to me. They were like:
-![[Attachments/CRLF error.png]]
+![VS Code CRLF Error]({{ site.baseurl }}/images/CRLF error.png)
 
 ## Background
 Different types of line endings exist. Unix/Linux uses LF, while Windows uses CRLF, both of them are invisible and you cannot visually differentiate between them.
