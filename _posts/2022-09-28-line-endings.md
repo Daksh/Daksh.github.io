@@ -51,11 +51,11 @@ While doing that if your changes have CRLF endings it will convert them to LF (d
 This is unaffected by the file endings you use in your working directory. 
 
 ### Checking-out (git -> working directory)
-This is where things get interesting, if you are in Windows. By default it will conver the LF file endings to CRLF for you. This can be problematic (Ref [Motivation](#Motivation), [Background](#Background).
+This is where things get interesting, if you are in Windows. By default it will conver the LF file endings to CRLF for you. This can be problematic (Ref [Motivation](#motivation), [Background](#background).
 
 
 ## git line ending configuration options
-Refer to [git configuration options](#git-configuration-options) to understand how configuration works in general.
+Refer to [git configuration options](2022-09-28-git-configuration-options.md) to understand how configuration works in general.
 
 ### Old System
 #### autocrlf
@@ -72,16 +72,16 @@ crlf->lf    lf->crlf     crlf->lf       \             /          \
 It is the old system, so you can skip this. But if you must, I suggest using `core.autocrlf=input`
 
 #### safecrlf
-Skipped for brevity. Refer [blog](https://adaptivepatchwork.com/2012/03/01/mind-the-end-of-your-line/) for more details
+Skipped for brevity. Refer to [this blog](https://adaptivepatchwork.com/2012/03/01/mind-the-end-of-your-line/) for more details
 
 ### New System
 #### text
-- For the [Checking-in working directory - git](#Checking-in-working-directory-git) workflow. 
+- For the [Checking-in working directory - git](#checking-in-working-directory---git) workflow. 
 - Controls what get stored in git.
 - Recommended: `text=auto`, i.e. for all the files git considers having text it will convert file endings to LF.
 
 #### eol
-- Fore the [Checking-out git - working directory](#Checking-out-git-working-directory)
+- Fore the [Checking-out git - working directory](#checking-out-git---working-directory)
 - Checkint-out git - working directory) workflow.
 - Controls what you see in working directory.
 - Recommended: `eol=lf`, i.e. it will keep LF file endings in your working directly (NOT convert them to CRLF if you are windows).
@@ -104,7 +104,7 @@ The following command can be used to change CRLF -> LF on your remote (in case s
 ```shell
 git add --renormalize .
 ```
-Check git diff and [Commands for debugging](#Commands-for-debugging)
+Check git diff and [Commands for debugging](#commands-for-debugging)
 
 Followed by something like: 
 ```shell
