@@ -20,4 +20,4 @@ git config --list --show-origin | cat | code -
 
 
 ## References
-- https://stackoverflow.com/questions/389289
+- <https://stackoverflow.com/questions/389289>
