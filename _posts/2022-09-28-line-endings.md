@@ -33,7 +33,7 @@ For example:
 - The commit diff will show the file having changes in all the lines rather than just one actual change which was made. This will also be confusing as both the before/after will look exactly the same.
 
 ## What does git actually do
-git gives you [[#git line ending configuration options|options to configure the behaviour]] as per your preferences. 
+git gives you [options to configure the behaviour](#git-line-ending-configuration-options) as per your preferences. 
 
 Let's take a bit of a detour to understand the above statement in detail. When you are working in a directory which is a git repository, it has two parts "the working directory" and the `.git` folder. The `.git` folder contains all the commits and versioning related information. 
 
@@ -51,11 +51,11 @@ While doing that if your changes have CRLF endings it will convert them to LF (d
 This is unaffected by the file endings you use in your working directory. 
 
 ### Checking-out (git -> working directory)
-This is where things get interesting, if you are in Windows. By default it will conver the LF file endings to CRLF for you. This can be problematic (Ref [[#Motivation]], [[#Background]])
+This is where things get interesting, if you are in Windows. By default it will conver the LF file endings to CRLF for you. This can be problematic (Ref [Motivation](#Motivation), [Background](#Background).
 
 
 ## git line ending configuration options
-Refer to [[git configuration options]] to understand how configuration works in general.
+Refer to [git configuration options](#git-configuration-options) to understand how configuration works in general.
 
 ### Old System
 #### autocrlf
@@ -76,12 +76,13 @@ Skipped for brevity. Refer [blog](https://adaptivepatchwork.com/2012/03/01/mind-
 
 ### New System
 #### text
-- For the [[#Checking-in working directory - git]] workflow. 
+- For the [Checking-in working directory - git](#Checking-in-working-directory-git) workflow. 
 - Controls what get stored in git.
 - Recommended: `text=auto`, i.e. for all the files git considers having text it will convert file endings to LF.
 
 #### eol
-- Fore the [[#Checkint-out git - working directory]] workflow.
+- Fore the [Checking-out git - working directory](#Checking-out-git-working-directory)
+- Checkint-out git - working directory) workflow.
 - Controls what you see in working directory.
 - Recommended: `eol=lf`, i.e. it will keep LF file endings in your working directly (NOT convert them to CRLF if you are windows).
 
@@ -103,7 +104,7 @@ The following command can be used to change CRLF -> LF on your remote (in case s
 ```shell
 git add --renormalize .
 ```
-Check git diff and [[#Commands for debugging]]
+Check git diff and [Commands for debugging](#Commands-for-debugging)
 
 Followed by something like: 
 ```shell
@@ -132,21 +133,21 @@ git config --global core.autocrlf input   # (old setting system)
 ```shell
 git ls-files --eol | code -
 ```
-Somehow the output format was not given on man page, but this blog has it: https://www.aleksandrhovhannisyan.com/blog/crlf-vs-lf-normalizing-line-endings-in-git/#verifying-line-endings-in-git-for-any-file (TODO: add to the man page?)
+Somehow the output format was not given on man page, but [this blog](https://www.aleksandrhovhannisyan.com/blog/crlf-vs-lf-normalizing-line-endings-in-git/#verifying-line-endings-in-git-for-any-file) has it.
 
-Ref: https://stackoverflow.com/a/45546610/2806163
+Ref: <https://stackoverflow.com/a/45546610/2806163>
 
 For checking files with a particular extension:
 ```shell
 git ls-files --eol '*.ts*' | code -
 ```
-Ref: https://stackoverflow.com/questions/33221873/how-do-i-list-all-files-with-a-specific-extension-in-my-git-repository
+Ref: <https://stackoverflow.com/questions/33221873/how-do-i-list-all-files-with-a-specific-extension-in-my-git-repository>
 
 ### Check git configurations
 ```shell
 git config --list --show-origin | cat | code -
 ```
-can be very helpful to see the config files and the source that it is coming from. https://stackoverflow.com/questions/38928903/git-config-list-shows-duplicate-names/38928961#38928961
+can be very helpful to see the config files and the source that it is coming from. <https://stackoverflow.com/questions/38928903/git-config-list-shows-duplicate-names/38928961#38928961>
 
 ### Find all extensions tracked with git
 ```shell
@@ -182,15 +183,15 @@ wav
 xsd
 yaml
 ```
-Ref: https://stackoverflow.com/a/34088712/2806163
+Ref: <https://stackoverflow.com/a/34088712/2806163>
 
 ## References 
-- https://adaptivepatchwork.com/2012/03/01/mind-the-end-of-your-line/
+- <https://adaptivepatchwork.com/2012/03/01/mind-the-end-of-your-line/>
 	- Very nice and detailed explanation by Tim Clem (one of the first 20 engineers of GitHub!)
 - Official Documentation (highly recommended read)
-	- https://git-scm.com/docs/gitattributes#_text
-	- https://git-scm.com/docs/gitattributes#_eol
-- https://stackoverflow.com/a/20653073/2806163
+	- <https://git-scm.com/docs/gitattributes#_text>
+	- <https://git-scm.com/docs/gitattributes#_eol>
+- <https://stackoverflow.com/a/20653073/2806163>
 	- A detailed answer with 1373 upvotes. Has explanation about the autocrlf system
-- https://stackoverflow.com/a/42135910
+- <https://stackoverflow.com/a/42135910>
 	- Very nice solution to the problem, but lacks explanation
