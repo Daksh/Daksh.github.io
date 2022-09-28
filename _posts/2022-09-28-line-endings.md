@@ -55,7 +55,7 @@ This is where things get interesting, if you are in Windows. By default it will 
 
 
 ## git line ending configuration options
-Refer to [git configuration options](2022-09-28-git-configuration-options.md) to understand how configuration works in general.
+Refer to [git configuration options](https://daksh.github.io/git-configuration-options/) to understand how configuration works in general.
 
 ### Old System
 #### autocrlf
